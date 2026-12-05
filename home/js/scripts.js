@@ -72,10 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
     pets: {
       label: "Showing: Betty & Our Pet Birdies",
       pics: [
-        { src: "images/random pics/betty.jpeg", cap: "Bettyaahh" },
-        { src: "images/random pics/wbetty.jpg", cap: "Selfie with Betty" },
         { src: "images/random pics/betty2.jpeg", cap: "Betty close-up" },
-        { src: "images/random pics/doggo.jpeg", cap: "Good doggo" },
         { src: "images/random pics/birdie.jpeg", cap: "Our pet birdie" },
         { src: "images/random pics/birdie (2).jpeg", cap: "Birdie snapshot" }
       ]
