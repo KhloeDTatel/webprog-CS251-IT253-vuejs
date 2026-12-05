@@ -21,19 +21,18 @@
 
 <div id="app">
   {{ message }}
-  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-  <script src="js/vue.js"></script>
 </div>
 
- 
 <div id="app2">
   <div>
     <figure v-for="x in manyFoods">
       <img v-bind:src="x.url">
       <figcaption>{{ x.name }}</figcaption>
     </figure>
-    <script src="js/food.js"></script>
   </div>
+  
+<script src="js/vue.js"></script>
+<script src="js/food.js"></script>
 
 
   <nav class="navbar navbar-expand-md sticky-top top-nav my-3 mx-auto px-4">
