@@ -8,8 +8,28 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/scripts.js"></script>
+  <script src="js/vue.js"></script>
+  <!--<script src="js/food.js"></script> -->
 </head>
 <body>
+<h1>Vue Example</h1>
+
+<p>The message is taken from 'data' inside the Vue instance by writing {{ message }} inside the div with id="app".</p>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+<div id="app">
+  {{ message }}
+</div>
+ <!--
+<div id="app2">
+  <div>
+    <figure v-for="x in manyFoods">
+      <img v-bind:src="x.url">
+      <figcaption>{{ x.name }}</figcaption>
+    </figure>
+  </div>
+-->
 
   <nav class="navbar navbar-expand-md sticky-top top-nav my-3 mx-auto px-4">
     <div class="container-fluid">
