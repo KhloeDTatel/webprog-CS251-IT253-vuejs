@@ -1,12 +1,14 @@
 <template>
-  <h1>Food</h1>
-  <food-item/>
-  <food-item2/>
-  <personal-profile/>
+  <PersonalProfile />
 </template>
 
-<script></script>
+<script setup>
+import PersonalProfile from './components/PersonalProfile.vue'
+</script>
 
 <style>
- 
+body {
+  background-color: #08121E;
+  margin: 0;
+}
 </style>
