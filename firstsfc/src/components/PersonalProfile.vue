@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 
 const hiText = computed(() => {
   const hr = new Date().getHours()
@@ -91,6 +91,8 @@ const filteredProjects = computed(() =>
 )
 
 const activeAlbum = ref('milestones')
+const activeSlide = ref(0)
+
 const picStash = {
   milestones: {
     tab: 'Certs & School',
@@ -152,7 +154,21 @@ const picStash = {
   }
 }
 
+watch(activeAlbum, () => {
+  activeSlide.value = 0
+})
+
 const currentAlbum = computed(() => picStash[activeAlbum.value])
+const currentPic = computed(() => currentAlbum.value.pics[activeSlide.value])
+
+const nextSlide = () => {
+  const total = currentAlbum.value.pics.length
+  activeSlide.value = (activeSlide.value + 1) % total
+}
+const prevSlide = () => {
+  const total = currentAlbum.value.pics.length
+  activeSlide.value = (activeSlide.value - 1 + total) % total
+}
 </script>
 
 <template>
@@ -292,11 +308,11 @@ const currentAlbum = computed(() => picStash[activeAlbum.value])
             I'm <strong>Kyo</strong>. I enjoy making apps and websites during my free time~ so much that I currently have <strong>4 personal profile websites</strong> (with their own themes) :3, I'm also a <strong>100% SM Foundation College Scholar</strong>. And as you can see, the theme of this (my 4th personal website) is hydrangeas! I like hydrangeas so much (blue, pink, and violet).
           </p>
           <div class="d-flex flex-wrap gap-2">
-            <a href="https://github.com/KTatel" target="_blank" class="btn btn-sm btn-main">Main GitHub (KTatel) ↗</a>
-            <a href="https://github.com/KhloeDTatel" target="_blank" class="btn btn-sm btn-alt">School GitHub (KhloeDTatel) ↗</a>
-            <a href="https://www.linkedin.com/in/khloe-tatel/" target="_blank" class="btn btn-sm btn-main">LinkedIn ↗</a>
-            <a href="https://www.credly.com/users/khloe-tatel" target="_blank" class="btn btn-sm btn-alt">Credly Badges ↗</a>
-            <a href="/images/random pics/Tatel_portfolio.html" target="_blank" class="btn btn-sm btn-main">2nd Portfolio HTML ↗</a>
+            <a href="https://github.com/KTatel" target="_blank" rel="noopener" class="btn btn-sm btn-main">Main GitHub (KTatel) ↗</a>
+            <a href="https://github.com/KhloeDTatel" target="_blank" rel="noopener" class="btn btn-sm btn-alt">School GitHub (KhloeDTatel) ↗</a>
+            <a href="https://www.linkedin.com/in/khloe-tatel/" target="_blank" rel="noopener" class="btn btn-sm btn-main">LinkedIn ↗</a>
+            <a href="https://www.credly.com/users/khloe-tatel" target="_blank" rel="noopener" class="btn btn-sm btn-alt">Credly Badges ↗</a>
+            <a href="/images/random pics/Tatel_portfolio.html" target="_blank" rel="noopener" class="btn btn-sm btn-main">2nd Portfolio HTML ↗</a>
           </div>
         </div>
       </div>
@@ -307,7 +323,7 @@ const currentAlbum = computed(() => picStash[activeAlbum.value])
         <div class="modal-content custom-modal box-purple p-4">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <h2 class="h5 fw-bold mb-0">Pufino — Ballad</h2>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <p class="small mb-3">Put this on while u scroll through my builds & random pics~</p>
           <audio controls loop class="w-100 audio-bar">
@@ -354,7 +370,7 @@ const currentAlbum = computed(() => picStash[activeAlbum.value])
                 <li class="mb-1"><strong>SHS @ STI College Las Piñas</strong> — Mobile App & Web Programming (Rank 1 in Class, Rank 2 out of ~150 IT students)</li>
                 <li class="mb-1">Linux Foundation badge, IBM SkillsBuild, Media Relations cert, DAC SMAC Start Brand Ambassador, Build with AI & Arduino Day PH 2026</li>
                 <li class="mt-2 p-2 rounded-3 note-box">
-                  <strong>So that's why</strong> I never became complacent again after getting a <strong>-10</strong> in SHS Mobile Programming because my final app's database broke.  Das y I'm kinda bitter at SQL and I prefer Firebase.
+                  <strong>So that's why</strong> I never became complacent again after getting a <strong>-10</strong> in SHS Mobile Programming because my final app's database broke. Das y I'm kinda bitter at SQL and I prefer Firebase.
                 </li>
               </ul>
             </div>
@@ -438,29 +454,30 @@ const currentAlbum = computed(() => picStash[activeAlbum.value])
               </div>
 
               <div class="col-lg-7">
-                <div id="picCarousel" :key="activeAlbum" class="carousel slide rounded-4 overflow-hidden pic-border shadow-sm" data-bs-ride="carousel">
-                  <div class="carousel-inner ratio ratio-16x9">
-                    <div
-                      v-for="(item, idx) in currentAlbum.pics"
-                      :key="item.src"
-                      class="carousel-item"
-                      :class="{ active: idx === 0 }"
-                    >
-                      <img :src="item.src" :alt="item.cap" class="d-block w-100 h-100 object-fit-cover">
-                      <div class="carousel-caption bg-dark bg-opacity-50 rounded-3 py-1 px-2">
-                        <span class="small fw-semibold">{{ item.cap }}</span>
-                      </div>
-                    </div>
+                <div class="position-relative rounded-4 overflow-hidden pic-border shadow-sm ratio ratio-16x9">
+                  <img :src="currentPic.src" :alt="currentPic.cap" class="d-block w-100 h-100 object-fit-cover">
+                  <div class="carousel-caption d-block bg-dark bg-opacity-50 rounded-3 py-1 px-2">
+                    <span class="small fw-semibold">{{ currentPic.cap }}</span>
                   </div>
-                  <button class="carousel-control-prev" type="button" data-bs-target="#picCarousel" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon"></span>
+                  <button
+                    type="button"
+                    @click="prevSlide"
+                    class="position-absolute top-50 start-0 translate-middle-y btn btn-sm btn-main ms-2"
+                    aria-label="Previous photo"
+                  >
+                    ‹
                   </button>
-                  <button class="carousel-control-next" type="button" data-bs-target="#picCarousel" data-bs-slide="next">
-                    <span class="carousel-control-next-icon"></span>
+                  <button
+                    type="button"
+                    @click="nextSlide"
+                    class="position-absolute top-50 end-0 translate-middle-y btn btn-sm btn-main me-2"
+                    aria-label="Next photo"
+                  >
+                    ›
                   </button>
                 </div>
                 <p class="text-center small fw-semibold mt-2 mb-0">
-                  {{ currentAlbum.label }}
+                  {{ currentAlbum.label }} ({{ activeSlide + 1 }} / {{ currentAlbum.pics.length }})
                 </p>
               </div>
             </div>
