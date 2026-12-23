@@ -1,5 +1,5 @@
 <template>
-  <PersonalProfile />
+  <PersonalProfile/>
 </template>
 
 <script setup>
