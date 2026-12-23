@@ -305,7 +305,7 @@ const prevSlide = () => {
           </div>
           <h1 class="h3 fw-bold mb-2">{{ hiText }}</h1>
           <p class="mb-3">
-            I'm <strong>Kyo</strong>. I enjoy making apps and websites during my free time~ so much that I currently have <strong>4 personal profile websites</strong> (with their own themes) :3, I'm also a <strong>100% SM Foundation College Scholar</strong>. And as you can see, the theme of this (my 4th personal website) is hydrangeas! I like hydrangeas so much (blue, pink, and violet).
+            I'm <strong>Kyo</strong>. I enjoy making apps and websites during my free time~ so much that I currently have <strong>4 personal profile websites</strong> (with their own themes) :3, I'm also a <strong>100% SM Foundation College Scholar</strong>. And as you can see, the theme of this (my 5th personal website) is Royal Blue! I like royale colors too~~
           </p>
           <div class="d-flex flex-wrap gap-2">
             <a href="https://github.com/KTatel" target="_blank" rel="noopener" class="btn btn-sm btn-main">Main GitHub (KTatel) ↗</a>
@@ -492,36 +492,31 @@ const prevSlide = () => {
 @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-  --page-bg: #f6eed6;
+  --page-bg: #0c172a;
   --butter-main: #f4df9e;
   --butter-soft: #fbf2d6;
   --butter-rich: #e5c46b;
   --navy-main: #1b2a4a;
   --navy-deep: #0f1a2e;
   --navy-mid: #283d66;
-  --card-bg: rgba(251, 242, 214, 0.88);
-  --card-border: rgba(27, 42, 74, 0.22);
+  --card-bg: rgba(251, 242, 214, 0.94);
+  --card-border: rgba(244, 223, 158, 0.34);
   --main-text: #132038;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--page-bg);
   background-image:
-    radial-gradient(at 12% 10%, rgba(244, 223, 158, 0.72) 0px, transparent 50%),
-    radial-gradient(at 88% 14%, rgba(27, 42, 74, 0.14) 0px, transparent 48%),
-    radial-gradient(at 50% 65%, rgba(251, 242, 214, 0.85) 0px, transparent 58%),
-    radial-gradient(at 85% 92%, rgba(27, 42, 74, 0.18) 0px, transparent 52%);
+    radial-gradient(at 15% 12%, rgba(56, 97, 168, 0.36) 0px, transparent 52%),
+    radial-gradient(at 88% 18%, rgba(27, 42, 74, 0.85) 0px, transparent 55%),
+    radial-gradient(at 50% 68%, rgba(229, 196, 107, 0.14) 0px, transparent 56%),
+    linear-gradient(180deg, #0b1424 0%, #132340 55%, #0a1220 100%);
   background-attachment: fixed;
-  color: var(--main-text);
+  color: var(--butter-soft);
   font-family: 'Plus Jakarta Sans', sans-serif;
   overflow-x: hidden;
   margin: 0;
 }
-
 h1, h2, h3 {
   font-family: 'Cormorant Garamond', 'Outfit', serif;
   color: var(--navy-deep);
