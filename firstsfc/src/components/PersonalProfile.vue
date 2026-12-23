@@ -172,7 +172,7 @@ const prevSlide = () => {
 </script>
 
 <template>
-  <div class="hydrangea-page">
+  <div class="royal-page">
     <nav class="navbar navbar-expand-md sticky-top top-nav my-3 mx-auto px-4">
       <div class="container-fluid">
         <a class="navbar-brand brand-text d-flex align-items-center gap-2" href="#">
@@ -462,7 +462,7 @@ const prevSlide = () => {
                   <button
                     type="button"
                     @click="prevSlide"
-                    class="position-absolute top-50 start-0 translate-middle-y btn btn-sm btn-main ms-2"
+                    class="carousel-nav-btn carousel-nav-prev"
                     aria-label="Previous photo"
                   >
                     ‹
@@ -470,7 +470,7 @@ const prevSlide = () => {
                   <button
                     type="button"
                     @click="nextSlide"
-                    class="position-absolute top-50 end-0 translate-middle-y btn btn-sm btn-main me-2"
+                    class="carousel-nav-btn carousel-nav-next"
                     aria-label="Next photo"
                   >
                     ›
@@ -504,6 +504,10 @@ const prevSlide = () => {
   --main-text: #132038;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: var(--page-bg);
   background-image:
@@ -517,6 +521,7 @@ body {
   overflow-x: hidden;
   margin: 0;
 }
+
 h1, h2, h3 {
   font-family: 'Cormorant Garamond', 'Outfit', serif;
   color: var(--navy-deep);
@@ -535,9 +540,9 @@ h1, h2, h3 {
   max-width: 660px;
   background: rgba(15, 26, 46, 0.92);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(244, 223, 158, 0.35);
+  border: 1px solid rgba(244, 223, 158, 0.45);
   border-radius: 999px;
-  box-shadow: 0 12px 28px rgba(15, 26, 46, 0.18);
+  box-shadow: 0 12px 28px rgba(5, 10, 20, 0.35);
 }
 
 .top-nav .brand-text {
@@ -570,21 +575,22 @@ h1, h2, h3 {
   position: relative;
   z-index: 1;
   background: var(--card-bg);
+  color: var(--main-text);
   backdrop-filter: blur(12px);
   border: 1px solid var(--card-border);
   border-radius: 24px;
-  box-shadow: 0 14px 32px rgba(15, 26, 46, 0.08);
+  box-shadow: 0 14px 32px rgba(5, 10, 20, 0.28);
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
 .info-box:hover {
-  border-color: rgba(27, 42, 74, 0.42);
+  border-color: rgba(244, 223, 158, 0.65);
 }
 
 .box-purple {
   background: linear-gradient(155deg, #1b2a4a 0%, #0f1a2e 100%);
   color: var(--butter-soft);
-  border-color: rgba(244, 223, 158, 0.28);
+  border-color: rgba(244, 223, 158, 0.34);
 }
 
 .box-purple h2,
@@ -709,15 +715,15 @@ h1, h2, h3 {
   border-radius: 24px;
   min-height: 185px;
   backdrop-filter: blur(12px);
-  box-shadow: 0 12px 28px rgba(15, 26, 46, 0.08);
+  box-shadow: 0 12px 28px rgba(5, 10, 20, 0.28);
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
   cursor: pointer;
 }
 
 .side-btn:hover {
   transform: translateY(-4px);
-  border-color: var(--navy-main);
-  box-shadow: 0 16px 34px rgba(15, 26, 46, 0.16);
+  border-color: var(--butter-main);
+  box-shadow: 0 16px 34px rgba(5, 10, 20, 0.38);
 }
 
 .side-btn .sec-label {
@@ -731,9 +737,9 @@ h1, h2, h3 {
 .custom-modal {
   background: #fbf2d6;
   color: var(--navy-deep);
-  border: 1.5px solid rgba(27, 42, 74, 0.28);
+  border: 1.5px solid rgba(244, 223, 158, 0.45);
   border-radius: 24px;
-  box-shadow: 0 24px 54px rgba(15, 26, 46, 0.28);
+  box-shadow: 0 24px 54px rgba(5, 10, 20, 0.45);
 }
 
 .custom-modal.box-purple {
@@ -798,5 +804,37 @@ h1, h2, h3 {
   background: var(--navy-deep);
   color: var(--butter-main);
   border-color: var(--navy-deep);
+}
+
+.carousel-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 223, 158, 0.45);
+  background: rgba(15, 26, 46, 0.85);
+  color: var(--butter-soft);
+  font-size: 1.5rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.carousel-nav-btn:hover {
+  background: var(--navy-mid);
+  color: var(--butter-main);
+}
+
+.carousel-nav-prev {
+  left: 12px;
+}
+
+.carousel-nav-next {
+  right: 12px;
 }
 </style>
