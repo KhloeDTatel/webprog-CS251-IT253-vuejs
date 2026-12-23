@@ -459,22 +459,24 @@ const prevSlide = () => {
                   <div class="carousel-caption d-block bg-dark bg-opacity-50 rounded-3 py-1 px-2">
                     <span class="small fw-semibold">{{ currentPic.cap }}</span>
                   </div>
-                  <button
-                    type="button"
-                    @click="prevSlide"
-                    class="carousel-nav-btn carousel-nav-prev"
-                    aria-label="Previous photo"
-                  >
-                    ‹
-                  </button>
-                  <button
-                    type="button"
-                    @click="nextSlide"
-                    class="carousel-nav-btn carousel-nav-next"
-                    aria-label="Next photo"
-                  >
-                    ›
-                  </button>
+                  <div class="carousel-controls">
+                    <button
+                      type="button"
+                      @click="prevSlide"
+                      class="carousel-nav-btn carousel-nav-prev"
+                      aria-label="Previous photo"
+                    >
+                      ‹
+                    </button>
+                    <button
+                      type="button"
+                      @click="nextSlide"
+                      class="carousel-nav-btn carousel-nav-next"
+                      aria-label="Next photo"
+                    >
+                      ›
+                    </button>
+                  </div>
                 </div>
                 <p class="text-center small fw-semibold mt-2 mb-0">
                   {{ currentAlbum.label }} ({{ activeSlide + 1 }} / {{ currentAlbum.pics.length }})
@@ -804,6 +806,12 @@ h1, h2, h3 {
   background: var(--navy-deep);
   color: var(--butter-main);
   border-color: var(--navy-deep);
+}
+
+.carousel-controls {
+  position: static !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 .carousel-nav-btn {
