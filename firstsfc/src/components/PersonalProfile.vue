@@ -202,7 +202,7 @@ const prevSlide = () => {
               </div>
 
               <div class="pfp-box mx-auto mb-3 shadow-sm">
-                <img src="/images/random pics/pic ko.jpg" alt="Me in mink dress" class="w-100 h-100">
+                <img src="/images/random pics/pic ko.jpg" alt="color match" class="w-100 h-100">
               </div>
 
               <div class="d-flex flex-wrap justify-content-center gap-1 mb-3">
